@@ -1,0 +1,487 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Audit Escapades en Pays Narbonnais</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Lato:wght@300;400;700&display=swap">
+<style>
+/* Charte evelyne V2 : bandes sombres (ouverture, respirations, conclusion) et sections blanches. Un seul look assumé, pas de thème sombre alterné. */
+:root{
+  --orange:#F85A20; --brique:#C03A14; --noir:#140906; --blanc:#FFFFFF; --creme:#FFF6F0;
+  --sable:#E6CDB8; --noisette:#7A4A36; --cacao:#33140E; --ambre:#F99F50;
+  --ligne:#E6DCD4; --mock:#dec6b2; --mockline:#d0b6a0; --gris:#5b4a43;
+  --ok:#2f8f5b; --warn:#F85A20; --ko:#C03A14; --doute:#7A4A36;
+  --display:"Sora", "Segoe UI", system-ui, sans-serif;
+  --body:"Lato", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--blanc);color:var(--noir);font-family:var(--body);font-size:16px;line-height:1.55;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3,.kpi b,.eyebrow,.pill,nav a{font-family:var(--display)}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.15;margin:.3em 0 .4em;text-wrap:balance;font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.1rem;margin:0 0 .4em;font-weight:700}
+.dot{font-family:var(--body);color:var(--orange);font-weight:700}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brique);display:flex;align-items:center;gap:.5em}
+.eyebrow::before{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--orange);flex:none}
+.lead{font-size:1.08rem;max-width:62ch;color:var(--gris)}
+section{padding-block:72px}
+.dark{background:var(--noir);color:var(--creme)}
+.dark .lead{color:#e9d8cc}
+.dark .eyebrow{color:var(--ambre)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 64px);padding-bottom:56px;background:radial-gradient(circle at 85% 30%, #5A1A0F 0%, #2a0f09 35%, var(--noir) 70%)}
+.hero h1{font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:1.02;margin:.25em 0 .3em;font-weight:800;letter-spacing:-.02em;max-width:14ch}
+.hero h1 .o{color:var(--orange)}
+.hero .lead{font-weight:300;font-size:1.15rem}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.kpi{border:1px solid rgba(255,246,240,.16);border-radius:14px;padding:18px;background:rgba(255,246,240,.04);min-width:0}
+.kpi b{display:block;font-size:clamp(1.9rem,4vw,2.7rem);color:var(--orange);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:.9rem;margin-top:8px;color:#e9d8cc}
+.hero .fx{position:absolute;right:-60px;top:40px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(248,90,32,.25);animation:spin 40s linear infinite;pointer-events:none}
+.hero .fx::after{content:"";position:absolute;top:30px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--orange);box-shadow:0 0 30px var(--orange)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.rise.d1{animation-delay:.1s}.rise.d2{animation-delay:.2s}.rise.d3{animation-delay:.3s}
+@keyframes rise{from{transform:translateY(16px);opacity:.01}to{transform:none;opacity:1}}
+
+/* Nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--noir)}
+nav{position:sticky;top:env(safe-area-inset-top, 0px);z-index:9;background:rgba(20,9,6,.94);backdrop-filter:blur(8px);border-bottom:1px solid #33140E}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:10px}
+nav a{color:#e9d8cc;text-decoration:none;font-size:.8rem;font-weight:600;padding:7px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover,nav a.on{background:var(--orange);color:var(--blanc)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+/* Cards / grids */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--ligne);border-radius:16px;padding:22px;background:var(--blanc);min-width:0}
+.card p{margin:.3em 0 0;color:var(--gris)}
+.retenir{margin-top:28px;background:var(--noir);color:var(--creme);border-radius:16px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start}
+.retenir strong{font-family:var(--display);color:var(--orange);white-space:nowrap}
+.note{font-size:.82rem;color:var(--noisette);margin-top:14px}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+.p-ok{background:#e4f3ea;color:var(--ok)}
+.p-warn{background:#fde6dc;color:var(--brique)}
+.p-doute{background:#f1e7df;color:var(--noisette)}
+
+/* Forces */
+.force{display:flex;gap:14px;align-items:flex-start}
+.force i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:700}
+.themes{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.themes span{border:1px solid var(--ligne);border-radius:999px;padding:6px 12px;font-size:.88rem;background:var(--blanc)}
+
+/* SERP */
+.serpbox{background:var(--mock);border:1px solid var(--mockline);border-radius:18px;padding:22px}
+.toggle{display:inline-flex;background:var(--blanc);border-radius:999px;padding:4px;border:1px solid var(--mockline);margin-bottom:16px}
+.toggle button{font:600 .82rem var(--display);border:0;background:transparent;padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--noir)}
+.toggle button[aria-pressed="true"]{background:var(--noir);color:var(--creme)}
+.serp{background:#fff;border-radius:12px;padding:20px;font-family:Arial, sans-serif;transition:opacity .35s, transform .35s}
+.serp.swap{opacity:.2;transform:translateY(6px)}
+.serp .url{font-size:.8rem;color:#4d5156}
+.serp .t{font-size:1.2rem;color:#1a0dab;margin:4px 0;line-height:1.3}
+.serp .d{font-size:.88rem;color:#4d5156}
+.serp mark{background:#fde6dc;color:inherit;border-radius:3px;padding:0 2px}
+.serp .tag{display:inline-block;margin-top:12px;font:700 .7rem var(--display);color:var(--brique);letter-spacing:.08em;text-transform:uppercase}
+
+/* Sitemap viz */
+.bars{display:grid;gap:14px;margin-top:10px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 60px;gap:12px;align-items:center;font-size:.9rem}
+.bar .track{height:16px;border-radius:999px;background:#f3ebe5;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;background:var(--orange);width:var(--w);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.bar .fill.mute{background:var(--sable)}
+.bar b{font-family:var(--display);text-align:right;font-variant-numeric:tabular-nums}
+.js .bars:not(.in) .fill{width:0}
+
+/* Checklist */
+.score{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:10px 0 26px}
+.ring{width:132px;height:132px;flex:none}
+.ring circle{fill:none;stroke-width:12}
+.ring .bg{stroke:#f3ebe5}
+.ring .ok{stroke:var(--ok)}.ring .wa{stroke:var(--orange)}.ring .do{stroke:var(--sable)}
+.ring text{font-family:var(--display);font-weight:700;fill:var(--noir)}
+.legend{display:grid;gap:6px;font-size:.92rem}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--c)}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chk{display:flex;gap:12px;border:1px solid var(--ligne);border-radius:14px;padding:14px 16px;align-items:flex-start;min-width:0}
+.chk .s{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:#fff}
+.s-ok{background:var(--ok)}.s-wa{background:var(--orange)}.s-do{background:var(--noisette)}
+.chk h3{font-size:.98rem;margin:0}
+.chk p{margin:.2em 0 0;font-size:.88rem;color:var(--gris)}
+
+/* Constat géant */
+.big{font-family:var(--display);font-weight:800;font-size:clamp(3.4rem,11vw,7.5rem);line-height:.95;color:var(--orange);letter-spacing:-.03em}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center}
+
+/* Marque */
+.brand li{margin-bottom:12px}
+.brand{list-style:none;padding:0;margin:0}
+.brand li{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--ligne);padding-bottom:12px}
+.brand .n{font-family:var(--display);font-weight:800;color:var(--orange);font-size:1.4rem;min-width:2ch}
+
+/* Parcours */
+.journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:26px}
+.step{position:relative;border:1px solid rgba(255,246,240,.18);border-radius:14px;padding:16px;min-width:0;transition:background .4s,border-color .4s,transform .4s}
+.step .k{font-family:var(--display);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ambre)}
+.step h3{margin:.35em 0 .3em;font-size:1rem;color:var(--creme)}
+.step p{margin:0;font-size:.86rem;color:#e9d8cc}
+.step.on{background:rgba(248,90,32,.14);border-color:var(--orange);transform:translateY(-4px)}
+.step.stop{border-style:dashed}
+.step.stop.on{background:rgba(192,58,20,.22)}
+.ctrl{display:flex;gap:8px;margin-top:16px}
+.ctrl button{font:600 .8rem var(--display);background:transparent;color:var(--creme);border:1px solid rgba(255,246,240,.3);border-radius:999px;padding:7px 14px;cursor:pointer}
+.ctas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+.cta{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid rgba(255,246,240,.16);border-radius:12px;padding:12px 14px;font-size:.9rem}
+
+/* Roadmap */
+.phase{margin-top:26px}
+.phase > .eyebrow{margin-bottom:10px}
+details{border:1px solid var(--ligne);border-radius:14px;margin-bottom:10px;background:var(--blanc)}
+summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;gap:14px;align-items:center;font-family:var(--display);font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary .i{color:var(--orange);font-weight:800;min-width:2ch}
+summary::after{content:"+";margin-left:auto;color:var(--orange);font-size:1.3rem;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 18px 16px 52px;color:var(--gris)}
+
+/* PageSpeed */
+:root{--ok2:#4fbf7f}
+.psi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+.psicol{border:1px solid rgba(255,246,240,.16);border-radius:16px;padding:22px;min-width:0}
+.psicol h3{color:var(--creme)}
+.gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.g{text-align:center;min-width:0}
+.g b{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 8px;border-radius:50%;font:700 1.25rem var(--display);color:var(--creme);background:radial-gradient(closest-side,var(--noir) 78%,transparent 80% 100%),conic-gradient(var(--c) calc(var(--p,var(--v)) * 1%),rgba(255,246,240,.12) 0);font-variant-numeric:tabular-nums}
+.g span{font-size:.78rem;color:#e9d8cc}
+.cwv{list-style:none;margin:0;padding:0}
+.cwv li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(255,246,240,.1);font-size:.9rem;color:#e9d8cc}
+.cwv b{font-family:var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cwv .bad{color:#ff7a4d}.cwv .mid{color:var(--ambre)}.cwv .good{color:var(--ok2)}
+.card.dk{background:transparent;border-color:rgba(255,246,240,.18)}
+.card.dk h3{color:var(--creme)}.card.dk p{color:#e9d8cc}
+@media (max-width:860px){.psi{grid-template-columns:1fr}.gauges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* À vérifier */
+.verif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.verif .card{background:transparent;border-color:rgba(255,246,240,.18)}
+.verif .card h3{color:var(--creme)}
+.verif .card p{color:#e9d8cc}
+
+footer{padding-block:36px;font-size:.82rem;color:var(--noisette);border-top:1px solid var(--ligne)}
+footer p{margin:.3em 0}
+
+@media (max-width:860px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3,.verif,.ctas{grid-template-columns:1fr}
+  .grid2,.checks,.split{grid-template-columns:1fr}
+  .journey{grid-template-columns:1fr}
+  .bar{grid-template-columns:110px minmax(0,1fr) 46px}
+  .hero .fx{opacity:.4}
+  .retenir{flex-direction:column;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+
+<header class="hero dark">
+  <div class="fx" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow rise">Mini audit de visibilité · Déc. 2026</div>
+    <h1 class="rise d1">Escapades en Pays <span class="o">Narbonnais</span><span class="dot">.</span></h1>
+    <p class="lead rise d2">Votre site porte un vrai contenu de destination. Ce que Google en voit, ce qui freine le visiteur, et par où commencer avant la refonte 2027.</p>
+    <div class="kpis rise d3">
+      <div class="kpi"><b data-count="8">8</b><span>thématiques d'escapades, un vrai fond éditorial</span></div>
+      <div class="kpi"><b data-count="2020">2020</b><span>date du plan de site envoyé à Google, sans les pages actuelles</span></div>
+      <div class="kpi"><b data-count="0">0</b><span>page en anglais : le lien « English » ne mène nulle part</span></div>
+      <div class="kpi"><b data-count="21" data-suffix=" Mo">21 Mo</b><span>pour télécharger le guide 26/27, lourd sur mobile</span></div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#site">Le site</a><a href="#google">Google</a><a href="#technique">Technique</a><a href="#vitesse">Vitesse</a><a href="#marque">Image</a><a href="#parcours">Parcours</a><a href="#feuille">Feuille de route</a><a href="#verifier">À vérifier</a>
+</div></nav>
+
+<main>
+<section id="site"><div class="wrap">
+  <div class="eyebrow">1 · Le site aujourd'hui</div>
+  <h2>Un guide riche, posé sur une base vieillissante<span class="dot">.</span></h2>
+  <p class="lead">Le site prolonge le guide papier : fiches de lieux, parcours thématiques, agenda, actualités des sites partenaires, guide PDF et guide interactif.</p>
+  <div class="grid3" style="margin-top:28px">
+    <div class="card force"><i>1</i><div><h3>Un contenu à jour</h3><p>Agenda de décembre 2026 en ligne, actualités des sites partenaires (horaires, ouvertures).</p></div></div>
+    <div class="card force"><i>2</i><div><h3>« Autour de ma position »</h3><p>Une recherche géolocalisée avec rayon en km, idéale pour le touriste déjà sur place.</p></div></div>
+    <div class="card force"><i>3</i><div><h3>Une carte interactive</h3><p>Les lieux du territoire sur une carte, dès la page d'accueil.</p></div></div>
+  </div>
+  <div class="themes" aria-label="Thématiques du site">
+    <span>Parc Naturel</span><span>Héritage Antique</span><span>Patrimoine Médiéval</span><span>Méditerranée</span><span>Canal du Midi et de la Robine</span><span>Vignobles et Gastronomie</span><span>Art et Culture</span><span>Loisirs et Curiosités</span>
+  </div>
+  <p class="note">Socle technique : WordPress, thème « annuaire » du marché, agenda The Events Calendar.</p>
+</div></section>
+
+<section id="google" style="background:#fbf7f4"><div class="wrap">
+  <div class="eyebrow">2 · Ce que voit Google</div>
+  <h2>Google ne connaît qu'une partie de votre site<span class="dot">.</span></h2>
+  <div class="grid2" style="margin-top:24px;align-items:start">
+    <div>
+      <h3>Le résultat dans Google, aujourd'hui et après correction</h3>
+      <div class="serpbox">
+        <div class="toggle" role="group" aria-label="Choisir la version">
+          <button type="button" id="b-now" aria-pressed="true">Aujourd'hui</button>
+          <button type="button" id="b-after" aria-pressed="false">Après (exemple)</button>
+        </div>
+        <div class="serp" id="serp" aria-live="polite"></div>
+      </div>
+      <p class="note">Titre exact et double virgule relevés sur la page d'accueil le 1er déc. 2026, description résumée. La version « après » est une illustration.</p>
+    </div>
+    <div>
+      <h3>Le plan du site envoyé à Google</h3>
+      <p class="lead" style="font-size:1rem">Le sitemap liste environ 300 adresses, toutes datées du 7 juillet 2020. Il contient surtout d'anciens événements 2020 et 2021, et aucune page « Escapades » ni « Notre destination ».</p>
+      <div class="bars" id="bars">
+        <div class="bar"><span>Anciennes pages (2020-2021)</span><div class="track"><div class="fill mute" style="--w:96%"></div></div><b>~300</b></div>
+        <div class="bar"><span>Pages Escapades actuelles</span><div class="track"><div class="fill" style="--w:1.5%"></div></div><b>0</b></div>
+        <div class="bar"><span>Notre destination, parcours</span><div class="track"><div class="fill" style="--w:1.5%"></div></div><b>0</b></div>
+      </div>
+      <div class="card" style="margin-top:22px;border-color:var(--orange)">
+        <span class="pill p-warn">Point bloquant</span>
+        <h3 style="margin-top:10px">La page « Patrimoine médiéval » est exclue de Google</h3>
+        <p>Elle porte la consigne « noindex » : Google ne l'affiche pas. Les autres pages thématiques n'ont pas toutes été vérifiées et pourraient être dans le même cas.</p>
+      </div>
+    </div>
+  </div>
+  <div class="retenir"><strong>À retenir</strong><span>Le visiteur qui cherche « que faire autour de Narbonne » a peu de chances de tomber sur vos fiches : Google ne les connaît pas toutes, et le titre du site parle encore de « Languedoc Roussillon ».</span></div>
+</div></section>
+
+<section id="technique"><div class="wrap">
+  <div class="eyebrow">3 · Technique</div>
+  <h2>Des bases correctes, des oublis qui coûtent cher<span class="dot">.</span></h2>
+  <div class="score">
+    <svg class="ring" viewBox="0 0 132 132" role="img" aria-label="3 points OK, 7 à corriger, 2 à vérifier sur 12">
+      <circle class="bg" cx="66" cy="66" r="54"/>
+      <circle class="ok" cx="66" cy="66" r="54" stroke-dasharray="84.8 339.3" transform="rotate(-90 66 66)"/>
+      <circle class="wa" cx="66" cy="66" r="54" stroke-dasharray="197.9 339.3" stroke-dashoffset="-84.8" transform="rotate(-90 66 66)"/>
+      <circle class="do" cx="66" cy="66" r="54" stroke-dasharray="56.5 339.3" stroke-dashoffset="-282.7" transform="rotate(-90 66 66)"/>
+      <text x="66" y="62" text-anchor="middle" font-size="30">3/12</text>
+      <text x="66" y="84" text-anchor="middle" font-size="11" style="font-weight:600">points OK</text>
+    </svg>
+    <div class="legend">
+      <span style="--c:var(--ok)">3 points OK</span>
+      <span style="--c:var(--orange)">7 points à corriger</span>
+      <span style="--c:var(--sable)">2 points non vérifiés à ce stade</span>
+    </div>
+  </div>
+  <div class="checks">
+    <div class="chk"><span class="s s-ok">✓</span><div><h3>Titre principal (H1)</h3><p>Présent sur chaque page lue, ex. « Guide du tourisme à Narbonne ».</p></div></div>
+    <div class="chk"><span class="s s-ok">✓</span><div><h3>Fichier robots</h3><p>En place, il pointe vers le plan du site et laisse Google lire le style.</p></div></div>
+    <div class="chk"><span class="s s-ok">✓</span><div><h3>Adresse de référence (canonical)</h3><p>Présente sur l'accueil, Destination, Contact et Évènements.</p></div></div>
+    <div class="chk"><span class="s s-wa">!</span><div><h3>Indexation</h3><p>Page « Patrimoine médiéval » en noindex, donc absente de Google.</p></div></div>
+    <div class="chk"><span class="s s-wa">!</span><div><h3>Plan du site</h3><p>Généré en 2020, sans les pages actuelles.</p></div></div>
+    <div class="chk"><span class="s s-wa">!</span><div><h3>Titres de pages</h3><p>Tous suffixés « Languedoc Roussillon », « Archives » sur les thématiques.</p></div></div>
+    <div class="chk"><span class="s s-wa">!</span><div><h3>Descriptions</h3><p>Coquille « Narbonnais,, » sur l'accueil, absente sur la page thématique lue.</p></div></div>
+    <div class="chk"><span class="s s-wa">!</span><div><h3>Langues</h3><p>Lien « English » sans destination. Aucune version anglaise.</p></div></div>
+    <div class="chk"><span class="s s-wa">!</span><div><h3>Images</h3><p>Textes alternatifs vides sur les vignettes, « google » sur les icônes réseaux.</p></div></div>
+    <div class="chk"><span class="s s-wa">!</span><div><h3>Vitesse sur mobile</h3><p>PageSpeed du 4 déc. : 40/100 en performance mobile, contre 87 sur ordinateur.</p></div></div>
+    <div class="chk"><span class="s s-do">?</span><div><h3>Mesure d'audience</h3><p>Un Google Tag Manager est installé. Aucune balise GA4 repérée, à confirmer.</p></div></div>
+    <div class="chk"><span class="s s-do">?</span><div><h3>Données structurées</h3><p>Balisage des lieux et événements pour Google : non vérifiable à ce stade.</p></div></div>
+  </div>
+</div></section>
+
+<section id="vitesse" class="dark"><div class="wrap">
+  <div class="eyebrow">3 bis · Vitesse, test PageSpeed du 4 déc. 2026</div>
+  <h2>Correct sur ordinateur, lent sur téléphone<span class="dot">.</span></h2>
+  <p class="lead">Le touriste vous consulte surtout sur place, téléphone en main. C'est justement là que la page d'accueil décroche.</p>
+  <div class="psi">
+    <div class="psicol">
+      <h3>Sur mobile</h3>
+      <div class="gauges">
+        <div class="g" style="--v:40;--c:var(--ko)"><b data-count="40">40</b><span>Performance</span></div>
+        <div class="g" style="--v:85;--c:var(--ambre)"><b data-count="85">85</b><span>Accessibilité</span></div>
+        <div class="g" style="--v:88;--c:var(--ambre)"><b data-count="88">88</b><span>Bonnes pratiques</span></div>
+        <div class="g" style="--v:100;--c:var(--ok2)"><b data-count="100">100</b><span>SEO de base</span></div>
+      </div>
+      <ul class="cwv">
+        <li><span>Premier affichage</span><b class="bad">4,2 s</b></li>
+        <li><span>Affichage du contenu principal (LCP)</span><b class="bad">6,2 s</b></li>
+        <li><span>Temps de blocage</span><b class="mid">250 ms</b></li>
+        <li><span>Décalage de mise en page (CLS)</span><b class="bad">0,414</b></li>
+        <li><span>Indice de vitesse</span><b class="bad">6,3 s</b></li>
+      </ul>
+    </div>
+    <div class="psicol">
+      <h3>Sur ordinateur</h3>
+      <div class="gauges">
+        <div class="g" style="--v:87;--c:var(--ambre)"><b data-count="87">87</b><span>Performance</span></div>
+        <div class="g" style="--v:86;--c:var(--ambre)"><b data-count="86">86</b><span>Accessibilité</span></div>
+        <div class="g" style="--v:92;--c:var(--ok2)"><b data-count="92">92</b><span>Bonnes pratiques</span></div>
+        <div class="g" style="--v:100;--c:var(--ok2)"><b data-count="100">100</b><span>SEO de base</span></div>
+      </div>
+      <ul class="cwv">
+        <li><span>Premier affichage</span><b class="mid">0,9 s</b></li>
+        <li><span>Affichage du contenu principal (LCP)</span><b class="good">0,9 s</b></li>
+        <li><span>Temps de blocage</span><b class="good">150 ms</b></li>
+        <li><span>Décalage de mise en page (CLS)</span><b class="good">0,076</b></li>
+        <li><span>Indice de vitesse</span><b class="bad">2,6 s</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:26px">
+    <div class="card dk"><h3>La page bouge au chargement</h3><p>CLS de 0,414 sur mobile, pour un seuil conseillé de 0,1 : les images n'ont pas de dimensions fixées.</p></div>
+    <div class="card dk"><h3>Trop de code à charger</h3><p>Environ 527 Kio de JavaScript inutilisé et 2,5 s de ressources qui bloquent l'affichage.</p></div>
+    <div class="card dk"><h3>Une base HTML à reprendre</h3><p>Pas de déclaration doctype (le navigateur passe en mode de compatibilité) et des images à alléger (344 Kio).</p></div>
+  </div>
+  <p class="note" style="color:#d9c3b4">Test de laboratoire PageSpeed Insights (Lighthouse 13.6, mobile émulé en 4G lente), page d'accueil seule, 4 déc. 2026 à 16h13. Pas de données réelles d'utilisateurs Chrome : le site n'a pas assez de trafic pour en avoir. Le score SEO de 100 ne vérifie que les bases de la page d'accueil, il ne voit pas le noindex ni le sitemap de 2020.</p>
+</div></section>
+
+<section id="marque" style="background:#fbf7f4"><div class="wrap split">
+  <div>
+    <div class="eyebrow">4 · Image de marque</div>
+    <div class="big" data-count="2013">2013</div>
+    <p class="lead">C'est l'année affichée en pied de page. Pour un guide millésimé 26/27, le premier signal envoyé au visiteur est celui d'un site qui n'est plus entretenu.</p>
+  </div>
+  <ul class="brand">
+    <li><span class="n">1</span><div><h3>Des icônes réseaux qui partent ailleurs</h3><p class="note" style="margin:0;color:var(--gris)">Facebook, YouTube, Twitter et Dribbble dans l'en-tête renvoient vers les comptes de l'éditeur du thème, pas vers vos pages Facebook et Instagram.</p></div></li>
+    <li><span class="n">2</span><div><h3>Des coquilles visibles</h3><p class="note" style="margin:0;color:var(--gris)">« Méditerrannée » dans le menu et l'adresse de la page.</p></div></li>
+    <li><span class="n">3</span><div><h3>Un compteur qui ne tombe pas juste</h3><p class="note" style="margin:0;color:var(--gris)">« Nombre : 5 » sur Patrimoine médiéval, pour 2 fiches affichées.</p></div></li>
+    <li><span class="n">4</span><div><h3>Des actualités déjà passées</h3><p class="note" style="margin:0;color:var(--gris)">Horaires de novembre encore en avant sur l'accueil début décembre.</p></div></li>
+  </ul>
+</div></section>
+
+<section id="parcours" class="dark"><div class="wrap">
+  <div class="eyebrow">5 · Parcours visiteur</div>
+  <h2>Le visiteur trouve une idée, puis le site s'arrête<span class="dot">.</span></h2>
+  <p class="lead">Le parcours fonctionne jusqu'à la fiche. Ensuite, rien ne retient le visiteur ni ne l'aide à passer à l'action.</p>
+  <div class="journey" id="journey">
+    <div class="step"><div class="k">Étape 1</div><h3>Arrivée sur l'accueil</h3><p>Carte, recherche par position, 8 vignettes.</p></div>
+    <div class="step"><div class="k">Étape 2</div><h3>Choix d'une thématique</h3><p>Ex. Patrimoine médiéval, liste de fiches.</p></div>
+    <div class="step"><div class="k">Étape 3</div><h3>Lecture d'une fiche</h3><p>« En savoir plus » sur un lieu.</p></div>
+    <div class="step stop"><div class="k">Rupture</div><h3>Pas de suite</h3><p>Ni inscription, ni « à voir aussi », ni lien vers l'agenda du lieu repéré.</p></div>
+    <div class="step stop"><div class="k">Rupture</div><h3>Contact au téléphone</h3><p>Formulaire ou téléphone, aucune adresse e-mail visible.</p></div>
+  </div>
+  <div class="ctrl"><button type="button" id="j-toggle" aria-pressed="false">Pause</button></div>
+  <div class="ctas">
+    <div class="cta"><span>Guide PDF 26/27</span><span class="pill p-ok">Présent</span></div>
+    <div class="cta"><span>Guide interactif</span><span class="pill p-ok">Présent</span></div>
+    <div class="cta"><span>Formulaire de contact</span><span class="pill p-ok">Présent</span></div>
+    <div class="cta"><span>Newsletter, collecte d'e-mails</span><span class="pill p-warn">Absent</span></div>
+    <div class="cta"><span>Version anglaise</span><span class="pill p-warn">Absent</span></div>
+    <div class="cta"><span>Fiche lieu détaillée</span><span class="pill p-doute">Non lue</span></div>
+  </div>
+</div></section>
+
+<section id="feuille"><div class="wrap">
+  <div class="eyebrow">6 · Feuille de route</div>
+  <h2>Huit actions pour reprendre la main<span class="dot">.</span></h2>
+  <p class="lead">Cliquez sur une action pour voir le détail.</p>
+
+  <div class="phase">
+    <div class="eyebrow">Tout de suite, sur le site actuel</div>
+    <details><summary><span class="i">1</span>Rouvrir les pages thématiques à Google</summary><p>Retirer le « noindex » de Patrimoine médiéval et contrôler les 7 autres thématiques.</p></details>
+    <details><summary><span class="i">2</span>Envoyer un plan du site à jour</summary><p>Remplacer le sitemap de 2020 par un plan généré automatiquement, déclaré dans la Search Console.</p></details>
+    <details><summary><span class="i">3</span>Nettoyer les signaux d'abandon</summary><p>Année du pied de page, icônes réseaux vers vos vrais comptes, coquilles, lien English masqué tant qu'il n'existe pas.</p></details>
+    <details><summary><span class="i">4</span>Brancher la mesure</summary><p>GA4 et Search Console via le Tag Manager existant, pour avoir un point de départ chiffré avant la refonte.</p></details>
+  </div>
+
+  <div class="phase">
+    <div class="eyebrow">Avec la refonte 2027</div>
+    <details><summary><span class="i">5</span>Penser mobile d'abord</summary><p>Le touriste consulte sur place, téléphone en main. Recherche par position et agenda en tête, guide découpé par thématique au lieu d'un PDF de 21 Mo.</p></details>
+    <details><summary><span class="i">6</span>Écrire pour « Narbonne et sa région », pas pour « Languedoc Roussillon »</summary><p>Titres et descriptions par page, sur les mots que les visiteurs tapent vraiment (à établir avec une étude de mots-clés).</p></details>
+    <details><summary><span class="i">7</span>Ouvrir le site aux visiteurs étrangers</summary><p>Une version anglaise des fiches et parcours principaux.</p></details>
+  </div>
+
+  <div class="phase">
+    <div class="eyebrow">Toute l'année</div>
+    <details><summary><span class="i">8</span>Garder le lien après la visite</summary><p>Inscription newsletter, liens « à voir aussi » entre fiches, mise à jour régulière de l'agenda et des actualités, pour donner une raison de revenir.</p></details>
+  </div>
+</div></section>
+
+<section id="verifier" class="dark"><div class="wrap">
+  <div class="eyebrow">À vérifier ensemble</div>
+  <h2>Ce que cet audit ne dit pas encore<span class="dot">.</span></h2>
+  <p class="lead">Ce mini audit repose sur une lecture des pages publiques et un test PageSpeed. Trois points demandent encore un accès ou un test complémentaire.</p>
+  <div class="verif">
+    <div class="card"><h3>Mobile : vérifié le 4 déc.</h3><p>PageSpeed : 40/100 en performance mobile, 87 sur ordinateur (voir la section Vitesse). Reste à tester les fiches lieux, seule l'accueil a été mesurée.</p></div>
+    <div class="card"><h3>Le trafic réel</h3><p>Accès GA4 ou Search Console pour savoir d'où viennent les visiteurs et sur quelles recherches.</p></div>
+    <div class="card"><h3>Les positions Google</h3><p>Relevé sur les recherches d'idées de sortie autour de Narbonne, face aux offices de tourisme et blogs.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>Sources :</strong> lecture du site le 1er déc. 2026 (accueil, Notre destination, Patrimoine médiéval, Contact, Évènements, robots.txt, sitemap.xml) et test PageSpeed Insights de la page d'accueil le 4 déc. 2026. Les autres fiches et parcours n'ont pas été lus.</p>
+  <p>Les exemples « après » sont des illustrations. Aucun résultat chiffré n'est garanti.</p>
+  <p>evelyne · Pôle Digital · Flèches ← → pour changer de section.</p>
+</div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Compteurs : la valeur finale est déjà dans le HTML, l'animation repart de 0 à l'apparition */
+function countUp(el){
+  const end = +el.dataset.count, suf = el.dataset.suffix || '';
+  if (reduce || end === 0) return;
+  const start = end > 1000 ? end - 40 : 0, t0 = performance.now(), dur = 1100;
+  (function tick(t){
+    const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3);
+    const val = Math.round(start+(end-start)*e);
+    el.textContent = val + suf;
+    if (el.parentElement.classList.contains('g')) el.style.setProperty('--p', val);
+    if (p<1) requestAnimationFrame(tick);
+  })(t0);
+}
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  if(e.target.dataset.count!==undefined) countUp(e.target);
+  if(e.target.id==='bars') e.target.classList.add('in');
+  io.unobserve(e.target);
+}),{threshold:.4});
+document.querySelectorAll('[data-count], #bars').forEach(el=>io.observe(el));
+
+/* SERP avant / après */
+const versions = {
+  now:{url:'www.escapadesenpaysnarbonnais.com', t:'Guide tourisme à Narbonne / <mark>Languedoc Roussillon</mark>', d:'Le guide Escapades en Pays Narbonnais<mark>,,</mark> une sélection de sites à visiter…', tag:'Titre relevé le 1er déc. 2026, description résumée'},
+  after:{url:'www.escapadesenpaysnarbonnais.com', t:'Que faire autour de Narbonne ? Escapades 2026-2027', d:'Abbayes, Canal du Midi, réserves naturelles, vignobles : idées de sorties, agenda et guide gratuit à télécharger.', tag:'Exemple de réécriture'}
+};
+const serp = document.getElementById('serp'), bNow = document.getElementById('b-now'), bAfter = document.getElementById('b-after');
+function show(k){
+  const v = versions[k];
+  serp.classList.add('swap');
+  setTimeout(()=>{
+    serp.innerHTML = `<div class="url">${v.url}</div><div class="t">${v.t}</div><div class="d">${v.d}</div><span class="tag">${v.tag}</span>`;
+    serp.classList.remove('swap');
+  }, reduce?0:220);
+  bNow.setAttribute('aria-pressed', k==='now'); bAfter.setAttribute('aria-pressed', k==='after');
+}
+bNow.onclick=()=>show('now'); bAfter.onclick=()=>show('after');
+serp.innerHTML = `<div class="url">${versions.now.url}</div><div class="t">${versions.now.t}</div><div class="d">${versions.now.d}</div><span class="tag">${versions.now.tag}</span>`;
+
+/* Parcours animé */
+const steps=[...document.querySelectorAll('#journey .step')], jt=document.getElementById('j-toggle');
+let ji=0, playing=!reduce, timer;
+function lit(){ steps.forEach((s,i)=>s.classList.toggle('on', i===ji)); }
+function loop(){ clearInterval(timer); if(playing) timer=setInterval(()=>{ ji=(ji+1)%steps.length; lit(); },1600); }
+lit(); loop(); jt.textContent = playing?'Pause':'Lecture';
+jt.onclick=()=>{ playing=!playing; jt.textContent=playing?'Pause':'Lecture'; jt.setAttribute('aria-pressed', !playing); loop(); };
+
+/* Navigation : section active + flèches clavier */
+const secs=[...document.querySelectorAll('main section')], links=[...document.querySelectorAll('nav a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+e.target.id)); }
+}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>so.observe(s));
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,summary,button')) return;
+  if(e.key!=='ArrowRight' && e.key!=='ArrowLeft') return;
+  const y=scrollY+120; let i=secs.findIndex(s=>s.offsetTop>y);
+  if(i===-1) i=secs.length;
+  const cur=i-1, next=e.key==='ArrowRight'?cur+1:cur-1;
+  const t=secs[Math.max(0,Math.min(secs.length-1,next))];
+  t.scrollIntoView({behavior:reduce?'auto':'smooth'});
+});
+</script>
+
+</body></html>
